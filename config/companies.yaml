@@ -1,0 +1,267 @@
+companies:
+
+  # ── Chip Designers (Fabless) ──────────────────────────────────────────────
+  - name: NVIDIA
+    ticker: NVDA
+    segment: fabless
+    cik: "0001045810"
+    ir_url: https://investor.nvidia.com/news-releases/news-release-details
+    search_terms:
+      - NVIDIA
+      - NVDA
+    ir_selectors:
+      list: "div.node--type-press-release"
+      title: "h3.node__title a"
+      date: "time"
+
+  - name: AMD
+    ticker: AMD
+    segment: fabless
+    cik: "0000002488"
+    ir_url: https://ir.amd.com/news-releases
+    search_terms:
+      - AMD
+      - "Advanced Micro Devices"
+    ir_selectors:
+      list: "div.news-release"
+      title: "a.news-release__title"
+      date: "span.news-release__date"
+
+  - name: Qualcomm
+    ticker: QCOM
+    segment: fabless
+    cik: "0000804328"
+    ir_url: https://investor.qualcomm.com/news-releases
+    search_terms:
+      - Qualcomm
+      - QCOM
+    ir_selectors:
+      list: "div.news-item"
+      title: "a.news-item__title"
+      date: "span.news-item__date"
+
+  - name: Broadcom
+    ticker: AVGO
+    segment: fabless
+    cik: "0001730168"
+    ir_url: https://investors.broadcom.com/news-releases
+    search_terms:
+      - Broadcom
+      - AVGO
+    ir_selectors:
+      list: "div.news-release"
+      title: "a"
+      date: "span.date"
+
+  - name: Marvell
+    ticker: MRVL
+    segment: fabless
+    cik: "0001058057"
+    ir_url: https://investor.marvell.com/news-releases
+    search_terms:
+      - Marvell Technology
+      - MRVL
+    ir_selectors:
+      list: "div.news-release"
+      title: "a.news-release__title"
+      date: "span.news-release__date"
+
+  # ── Foundries / IDMs ──────────────────────────────────────────────────────
+  - name: TSMC
+    ticker: TSM
+    segment: foundry
+    cik: "0001046374"
+    ir_url: https://investor.tsmc.com/english/news
+    search_terms:
+      - TSMC
+      - "Taiwan Semiconductor"
+      - TSM
+    ir_selectors:
+      list: "li.news-item"
+      title: "a.news-title"
+      date: "span.news-date"
+
+  - name: Samsung
+    ticker: SSNLF
+    segment: foundry
+    cik: null
+    ir_url: https://news.samsung.com/global/category/semiconductor
+    search_terms:
+      - Samsung semiconductor
+      - Samsung foundry
+    ir_selectors:
+      list: "article.news-item"
+      title: "h3.news-item__title a"
+      date: "time"
+
+  - name: Intel
+    ticker: INTC
+    segment: idm
+    cik: "0000050863"
+    ir_url: https://www.intel.com/content/www/us/en/newsroom/news.html
+    search_terms:
+      - Intel
+      - INTC
+    ir_selectors:
+      list: "div.news-card"
+      title: "a.news-card__title"
+      date: "span.news-card__date"
+
+  - name: GlobalFoundries
+    ticker: GFS
+    segment: foundry
+    cik: "0001816431"
+    ir_url: https://investors.globalfoundries.com/news-releases
+    search_terms:
+      - GlobalFoundries
+      - GFS
+    ir_selectors:
+      list: "div.news-release"
+      title: "a"
+      date: "span.date"
+
+  # ── Equipment & Materials ─────────────────────────────────────────────────
+  - name: ASML
+    ticker: ASML
+    segment: equipment
+    cik: "0000937556"
+    ir_url: https://www.asml.com/en/news
+    search_terms:
+      - ASML
+      - "EUV lithography"
+    ir_selectors:
+      list: "article.news-item"
+      title: "h3 a"
+      date: "time"
+
+  - name: Applied Materials
+    ticker: AMAT
+    segment: equipment
+    cik: "0000796343"
+    ir_url: https://ir.appliedmaterials.com/news-releases
+    search_terms:
+      - "Applied Materials"
+      - AMAT
+    ir_selectors:
+      list: "div.news-release"
+      title: "a"
+      date: "span.date"
+
+  - name: Lam Research
+    ticker: LRCX
+    segment: equipment
+    cik: "0000707549"
+    ir_url: https://investor.lamresearch.com/news-releases
+    search_terms:
+      - "Lam Research"
+      - LRCX
+    ir_selectors:
+      list: "div.news-release"
+      title: "a"
+      date: "span.date"
+
+  - name: KLA
+    ticker: KLAC
+    segment: equipment
+    cik: "0000319201"
+    ir_url: https://ir.kla.com/news-releases
+    search_terms:
+      - KLA
+      - KLAC
+    ir_selectors:
+      list: "div.news-release"
+      title: "a"
+      date: "span.date"
+
+  - name: ASM International
+    ticker: ASMIY
+    segment: equipment
+    cik: null
+    ir_url: https://www.asm.com/en/investors/press-releases
+    search_terms:
+      - "ASM International"
+      - ASMIY
+    ir_selectors:
+      list: "article.press-release"
+      title: "h3 a"
+      date: "time"
+
+  # ── EDA / IP / Memory ─────────────────────────────────────────────────────
+  - name: Synopsys
+    ticker: SNPS
+    segment: eda
+    cik: "0000883241"
+    ir_url: https://investor.synopsys.com/news-releases
+    search_terms:
+      - Synopsys
+      - SNPS
+    ir_selectors:
+      list: "div.news-release"
+      title: "a"
+      date: "span.date"
+
+  - name: Cadence
+    ticker: CDNS
+    segment: eda
+    cik: "0000813672"
+    ir_url: https://investor.cadence.com/news-releases
+    search_terms:
+      - Cadence
+      - CDNS
+    ir_selectors:
+      list: "div.news-release"
+      title: "a"
+      date: "span.date"
+
+  - name: Arm
+    ticker: ARM
+    segment: ip
+    cik: "0001973239"
+    ir_url: https://investor.arm.com/news-releases
+    search_terms:
+      - Arm Holdings
+      - ARM
+    ir_selectors:
+      list: "div.news-release"
+      title: "a"
+      date: "span.date"
+
+  - name: Micron
+    ticker: MU
+    segment: memory
+    cik: "0000723125"
+    ir_url: https://investors.micron.com/news-releases
+    search_terms:
+      - Micron
+      - MU
+    ir_selectors:
+      list: "div.news-release"
+      title: "a"
+      date: "span.date"
+
+  - name: SK Hynix
+    ticker: HXSCL
+    segment: memory
+    cik: null
+    ir_url: https://www.skhynix.com/eng/ir/pressReleases.do
+    search_terms:
+      - "SK Hynix"
+      - HXSCL
+    ir_selectors:
+      list: "li.press-release"
+      title: "a"
+      date: "span.date"
+
+topics:
+  - id: earnings
+    label: "Earnings & Guidance"
+  - id: partnerships
+    label: "Partnerships & Deals"
+  - id: ma
+    label: "M&A"
+  - id: supply_chain
+    label: "Supply Chain"
+  - id: macro
+    label: "Macro & Policy"
+  - id: products
+    label: "Products & Technology"

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Semiconductor Intel Daily Digest — {{ date }}</title>
+  <style>
+    /* Reset */
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+
+    body {
+      margin: 0; padding: 0;
+      background-color: #f4f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1a1a2e;
+    }
+
+    .wrapper {
+      width: 100%; max-width: 680px;
+      margin: 0 auto; padding: 24px 16px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+      border-radius: 12px 12px 0 0;
+      padding: 32px 40px;
+      text-align: center;
+    }
+    .header h1 {
+      color: #e2e8f0; margin: 0 0 6px 0;
+      font-size: 22px; font-weight: 700; letter-spacing: -0.3px;
+    }
+    .header .date {
+      color: #94a3b8; font-size: 13px; margin: 0;
+    }
+    .header .stats {
+      margin-top: 14px;
+      color: #64748b; font-size: 12px;
+    }
+    .header .stats span {
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin: 0 4px;
+      color: #cbd5e1;
+    }
+
+    /* Body container */
+    .body {
+      background: #ffffff;
+      padding: 0 40px 32px 40px;
+    }
+
+    /* Topic section */
+    .topic-section {
+      margin-top: 32px;
+    }
+    .topic-header {
+      display: flex; align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px; margin-bottom: 20px;
+    }
+    .topic-icon { font-size: 18px; margin-right: 10px; }
+    .topic-title {
+      font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      color: #475569;
+      margin: 0;
+    }
+    .topic-count {
+      margin-left: auto;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 2px 8px;
+    }
+
+    /* Item card */
+    .item-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      background: #fafafa;
+      transition: box-shadow 0.15s ease;
+    }
+    .item-card.high-importance {
+      border-left: 4px solid #f59e0b;
+      background: #fffbeb;
+    }
+    .item-meta {
+      display: flex; align-items: center; flex-wrap: wrap;
+      gap: 6px; margin-bottom: 8px;
+    }
+    .badge-company {
+      display: inline-block;
+      background: #0f3460; color: #fff;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.5px;
+      border-radius: 4px;
+      padding: 2px 7px;
+      text-transform: uppercase;
+    }
+    .badge-high {
+      display: inline-block;
+      background: #f59e0b; color: #fff;
+      font-size: 10px; font-weight: 700;
+      border-radius: 4px;
+      padding: 2px 7px;
+      text-transform: uppercase;
+    }
+    .item-date {
+      font-size: 11px; color: #94a3b8; margin-left: auto;
+    }
+    .item-headline {
+      font-size: 14px; font-weight: 600;
+      color: #1e293b; margin: 0 0 6px 0;
+      line-height: 1.4;
+    }
+    .item-summary {
+      font-size: 13px; color: #475569;
+      line-height: 1.6; margin: 0 0 10px 0;
+    }
+    .item-footer {
+      display: flex; align-items: center;
+    }
+    .item-source {
+      font-size: 11px; color: #94a3b8;
+    }
+    .read-more {
+      margin-left: auto;
+      font-size: 12px; font-weight: 600;
+      color: #0f3460; text-decoration: none;
+    }
+    .read-more:hover { text-decoration: underline; }
+
+    /* Footer */
+    .footer {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      border-radius: 0 0 12px 12px;
+      padding: 20px 40px;
+      text-align: center;
+    }
+    .footer p {
+      font-size: 11px; color: #94a3b8; margin: 4px 0;
+      line-height: 1.5;
+    }
+    .footer a { color: #64748b; text-decoration: underline; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center; padding: 40px 20px;
+      color: #94a3b8; font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .body { padding: 0 20px 24px 20px; }
+      .header { padding: 24px 20px; }
+      .footer { padding: 16px 20px; }
+      .item-date { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>⚙ Semiconductor Intel Daily</h1>
+    <p class="date">{{ date }}</p>
+    <div class="stats">
+      <span>{{ total_items }} items</span>
+      {% if high_importance_count > 0 %}
+      <span>⚡ {{ high_importance_count }} high importance</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+
+    {% set topics = [
+      ("earnings",     "📊", "Earnings & Guidance"),
+      ("partnerships", "🤝", "Partnerships & Deals"),
+      ("ma",           "🔀", "M&A"),
+      ("supply_chain", "🏭", "Supply Chain"),
+      ("macro",        "🌐", "Macro & Policy"),
+      ("products",     "💡", "Products & Technology"),
+    ] %}
+
+    {% set ns = namespace(has_content=false) %}
+    {% for topic_id, icon, label in topics %}
+      {% if digest.get(topic_id) %}
+        {% set ns.has_content = true %}
+        <div class="topic-section">
+          <div class="topic-header">
+            <span class="topic-icon">{{ icon }}</span>
+            <h2 class="topic-title">{{ label }}</h2>
+            <span class="topic-count">{{ digest[topic_id]|length }}</span>
+          </div>
+
+          {% for item in digest[topic_id] %}
+          <div class="item-card {% if item.high_importance %}high-importance{% endif %}">
+            <div class="item-meta">
+              <span class="badge-company">{{ item.ticker or item.company }}</span>
+              {% if item.high_importance %}
+              <span class="badge-high">⚡ High Priority</span>
+              {% endif %}
+              <span class="item-date">{{ item.published_at }}</span>
+            </div>
+            <p class="item-headline">{{ item.headline }}</p>
+            <p class="item-summary">{{ item.summary }}</p>
+            <div class="item-footer">
+              <span class="item-source">{{ item.source }}</span>
+              {% if item.url %}
+              <a href="{{ item.url }}" class="read-more" target="_blank" rel="noopener">Read more →</a>
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% if not ns.has_content %}
+    <div class="empty-state">
+      <p>No significant semiconductor news today. Check back tomorrow.</p>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>
+      <strong>Semiconductor Intel Daily Digest</strong> monitors NVIDIA, AMD, TSMC, Intel,
+      ASML, and 16 other companies across the semiconductor value chain.
+    </p>
+    <p>
+      <a href="{{ unsubscribe_url }}">Unsubscribe</a> &middot;
+      Delivered by <a href="https://sendgrid.com" target="_blank" rel="noopener">SendGrid</a>
+    </p>
+    <p style="margin-top:10px; font-size:10px; color:#cbd5e1;">
+      This digest is for informational purposes only and does not constitute investment advice.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
